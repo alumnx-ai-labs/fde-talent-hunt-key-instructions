@@ -111,19 +111,35 @@ Give it your key **and** the base URL above. Look for a setting called `base_url
 
 ## Embeddings (for RAG)
 
+Both embedding models work with your key. Use the same `client` as in `agent.py`.
+
+**Option 1: `gemini-embedding-001`** (simplest, start here). Send a list, get one vector for each text:
+
 ```python
-# Uses the same client as in agent.py
 result = client.models.embed_content(
     model="gemini-embedding-001",
     contents=["First chunk of text", "Second chunk of text"],
 )
-vectors = [e.values for e in result.embeddings]  # one vector per chunk
+vectors = [e.values for e in result.embeddings]
 ```
 
-- Use `gemini-embedding-001`. It returns one vector for each text in your list.
-- `gemini-embedding-2` also works, but it may combine a list into **one** vector, so send it one text at a time.
-- Do not mix the two models in one search index. Their vectors cannot be compared.
-- Send at most 100 texts in one call. Keep each chunk under about 2,000 tokens.
+**Option 2: `gemini-embedding-2`** (newer). Send **one text per call**, because a list may come back as one combined vector:
+
+```python
+chunks = ["First chunk of text", "Second chunk of text"]
+vectors = [
+    client.models.embed_content(model="gemini-embedding-2", contents=chunk).embeddings[0].values
+    for chunk in chunks
+]
+```
+
+| | `gemini-embedding-001` | `gemini-embedding-2` |
+|---|---|---|
+| Longest chunk | about 2,000 tokens | about 8,000 tokens |
+| Texts per call | up to 100 | 1 |
+
+- **Pick one model and stay with it.** Vectors from different models cannot be compared, so changing model means embedding everything again.
+- Every call counts towards your 30 requests a minute. With many chunks, `001` is much faster.
 - Embeddings use the same monthly budget, and are very cheap.
 
 ## Models
