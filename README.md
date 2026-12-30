@@ -109,6 +109,23 @@ node agent.mjs
 
 Give it your key **and** the base URL above. Look for a setting called `base_url` or `baseUrl`. If the framework has no such setting, it will not work with this key. We have tested only the Google Gemini SDK shown above.
 
+## Embeddings (for RAG)
+
+```python
+# Uses the same client as in agent.py
+result = client.models.embed_content(
+    model="gemini-embedding-001",
+    contents=["First chunk of text", "Second chunk of text"],
+)
+vectors = [e.values for e in result.embeddings]  # one vector per chunk
+```
+
+- Use `gemini-embedding-001`. It returns one vector for each text in your list.
+- `gemini-embedding-2` also works, but it may combine a list into **one** vector, so send it one text at a time.
+- Do not mix the two models in one search index. Their vectors cannot be compared.
+- Send at most 100 texts in one call. Keep each chunk under about 2,000 tokens.
+- Embeddings use the same monthly budget, and are very cheap.
+
 ## Models
 
 | Model | Use it for |
@@ -124,7 +141,7 @@ Give it your key **and** the base URL above. Look for a setting called `base_url
 - **Speed:** 30 requests a minute. One agent task can use several requests.
 - **Reply length:** up to 4,096 tokens, including thinking.
 - **Request size:** up to 200 KB. Trim long chat histories.
-- **Text and function calling only.** No images, files, audio, Google Search or code execution.
+- **Text, function calling and text embeddings only.** No images, files, audio, Google Search or code execution.
 
 ## Check how much you have left
 
