@@ -140,7 +140,7 @@ vectors = [
 
 - **Pick one model and stay with it.** Vectors from different models cannot be compared, so changing model means embedding everything again.
 - Every call counts towards your 30 requests a minute. With many chunks, `001` is much faster.
-- Embeddings use the same monthly budget, and are very cheap.
+- Embeddings use the same budget, and are very cheap.
 
 ## Models
 
@@ -153,7 +153,7 @@ vectors = [
 
 ## Limits
 
-- **Budget:** ₹50 a month. It resets on the 1st.
+- **Budget:** ₹50 in total. It does not reset.
 - **Speed:** 30 requests a minute. One agent task can use several requests.
 - **Reply length:** up to 4,096 tokens, including thinking.
 - **Request size:** up to 200 KB. Trim long chat histories.
@@ -183,7 +183,7 @@ The amounts are in US dollars. Your full budget is 0.55.
 | `401` | Wrong key | Copy it again from your email; check `.env` |
 | `400 Unknown model` | Model name is wrong | Use a name from the table above |
 | `429 ... requests per minute` | Too many requests | Wait a minute |
-| `429 Monthly budget used up` | Your ₹50 is used | Wait until the 1st |
+| `429 Budget used up` | Your ₹50 is used | This key cannot be used any more |
 | `502` | Google is busy or did not reply | Retry after a minute, or use `gemini-3.5-flash-lite` |
 
 ## Please note
